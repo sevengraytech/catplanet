@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cat planet</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-light bg-primary">
+        <div class="container">
+            <a class="navbar-brand text-white fw-bold" href="/">Cat Planet</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link text-white" href="/">Home</a></li>
+                    <li class="nav-item"><a class="nav-link text-white" href="/shop">Shop</a></li>
+                    <li class="nav-item"><a class="nav-link text-white" href="/kittens">Kittens</a></li>
+                    <li class="nav-item"><a class="nav-link text-white" href="/breeds">Breeds</a></li>
+                    <li class="nav-item"><a class="nav-link text-white" href="/contact">Contact</a></li>
+                    {% if current_user.is_authenticated %}
+                        <li class="nav-item"><a class="nav-link text-white" href="/cart">Cart ({{ current_user.cart_items|length }})</a></li>
+                        {% if current_user.is_admin %}
+                        <li class="nav-item"><a class="nav-link text-white" href="/admin">Admin</a></li>
+                        
+                        {% endif %}
+                        <li class="nav-item"><a class="nav-link text-white" href="/logout">Logout</a></li>
+                    {% else %}
+                        <li class="nav-item"><a class="nav-link text-white" href="/login">Login</a></li>
+                        <li class="nav-item"><a class="nav-link text-white" href="/register">Register</a></li>
+                    {% endif %}
+                </ul>
+            </div>
+        </div>
+    </nav>
+    <div class="container mt-4">
+        {% with messages = get_flashed_messages() %}
+            {% if messages %}
+                {% for message in messages %}
+                    <div class="alert alert-info">{{ message }}</div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+        {% block content %}
+        <!-- Hero Section -->
+        <section class="hero bg-primary text-white py-5" style="background: linear-gradient(135deg, #003366 0%, #17a2b8 100%);">
+            <div class="container">
+                <div class="row align-items-center">
+                    <div class="col-lg-6">
+                        <h1 class="display-4 fw-bold">Premium Cat Essentials & Adoptions</h1>
+                        <p class="lead">Discover high-quality toys, food, and kittens. Shop with confidence at Cat planet.</p>
+                        <a href="/shop" class="btn btn-accent btn-lg shadow-lg">Shop Now</a>
+                        <a href="/kittens" class="btn btn-outline-light btn-lg ms-3">Get Beautiful Kitten</a>
+                    </div>
+                    <div class="col-lg-6 text-center">
+                        <img src="{{ url_for('static', filename='images/cat1.jpg') }}" class="img-fluid rounded shadow-lg" alt="Hero Cat" style="max-height: 400px;">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Featured Products Section (Dynamic) -->
+        <section class="py-5 bg-light">
+            <div class="container">
+                <div class="text-center mb-5">
+                    <h2 class="fw-bold text-dark">Featured </h2>
+                    <p class="text-muted">Handpicked items for your feline friends. Explore our full catalog for more.</p>
+                </div>
+                <div class="row g-4">
+                    {% for product in products %}
+                    <div class="col-md-6 col-lg-4">
+                        <div class="card h-100 shadow-sm border-0 product-card" style="transition: all 0.3s ease;">
+                            <img src="{{ url_for('static', filename='images/' + product.image) }}" class="card-img-top" alt="{{ product.name }}" style="height: 200px; object-fit: cover;" loading="lazy">
+                            <div class="card-body d-flex flex-column">
+                                <h5 class="card-title text-dark">{{ product.name }}</h5>
+                                <p class="card-text text-accent fw-bold">NG {{ product.price }}</p>
+                                <a href="/shop" class="btn btn-primary mt-auto">View Details</a>
+                            </div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+                <div class="text-center mt-4">
+                    <a href="/shop" class="btn btn-outline-primary btn-lg">Browse All Products</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Featured Kittens Section -->
+        <section class="py-5 bg-white">
+            <div class="container">
+                <div class="text-center mb-5">
+                    <h2 class="fw-bold text-dark">Adoptable Kittens</h2>
+                    <p class="text-muted">Meet our adorable kittens waiting for a loving home.</p>
+                </div>
+                <div class="row g-4">
+                    {% for kitten in kittens %}
+                    <div class="col-md-6 col-lg-4">
+                        <div class="card h-100 shadow-sm border-0">
+                            <img src="{{ url_for('static', filename='images/' + kitten.image) }}" class="card-img-top" alt="{{ kitten.name }}" style="height: 200px; object-fit: cover;" loading="lazy">
+                            <div class="card-body d-flex flex-column">
+                                <h5 class="card-title text-dark">{{ kitten.name }}</h5>
+                                <p class="card-text text-muted">Breed: {{ kitten.breed }} | Age: {{ kitten.age }}</p>
+                                <a href="/kittens" class="btn btn-success mt-auto">Learn More</a>
+                            </div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+                <div class="text-center mt-4">
+                    <a href="/kittens" class="btn btn-outline-success btn-lg">View All Kittens</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Featured Breeds Section -->
+        <section class="py-5 bg-light">
+            <div class="container">
+                <div class="text-center mb-5">
+                    <h2 class="fw-bold text-dark">Cat Breeds</h2>
+                    <p class="text-muted">Discover different cat breeds and their unique traits.</p>
+                </div>
+                <div class="row g-4">
+                    {% for breed in breeds %}
+                    <div class="col-md-6 col-lg-4">
+                        <div class="card h-100 shadow-sm border-0">
+                            <img src="{{ url_for('static', filename='images/' + breed.image) }}" class="card-img-top" alt="{{ breed.name }}" style="height: 200px; object-fit: cover;" loading="lazy">
+                            <div class="card-body d-flex flex-column">
+                                <h5 class="card-title text-dark">{{ breed.name }}</h5>
+                                <p class="card-text text-muted">{{ breed.description }}</p>
+                                <a href="/breeds" class="btn btn-info mt-auto">Learn More</a>
+                            </div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+                <div class="text-center mt-4">
+                    <a href="/breeds" class="btn btn-outline-info btn-lg">View All Breeds</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Why Choose Us Section -->
+        <section class="py-5 bg-secondary">
+            <div class="container">
+                <div class="text-center mb-5">
+                    <h2 class="fw-bold text-dark">Why Choose Cat Store?</h2>
+                </div>
+                <div class="row text-center g-4">
+                    <div class="col-md-4">
+                        <div class="p-4">
+                            <i class="bi bi-truck text-primary" style="font-size: 3rem;"></i>
+                            <h5 class="mt-3 text-dark">Free Shipping</h5>
+                            <p class="text-muted">On orders over NG 5000. Fast, reliable delivery worldwide.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="p-4">
+                            <i class="bi bi-shield-check text-accent" style="font-size: 3rem;"></i>
+                            <h5 class="mt-3 text-dark">Quality Guaranteed</h5>
+                            <p class="text-muted">All products are vet-approved and sourced from trusted suppliers.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="p-4">
+                            <i class="bi bi-heart text-danger" style="font-size: 3rem;"></i>
+                            <h5 class="mt-3 text-dark">Adoption Support</h5>
+                            <p class="text-muted">Expert guidance for adopting kittens and caring for your pets.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Testimonials Section -->
+        <section class="py-5 bg-primary text-white">
+            <div class="container">
+                <div class="text-center mb-5">
+                    <h2 class="fw-bold">What Our Customers Say</h2>
+                </div>
+                <div class="row g-4">
+                    <div class="col-md-4">
+                        <div class="card bg-light text-dark shadow">
+                            <div class="card-body">
+                                <p class="card-text">"Amazing products and fast shipping! My cat loves the toys."</p>
+                                <footer class="blockquote-footer">Jane D., Verified Buyer</footer>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="card bg-light text-dark shadow">
+                            <div class="card-body">
+                                <p class="card-text">"Adopted my kitten here—professional and caring service."</p>
+                                <footer class="blockquote-footer">Mike R., Happy Owner</footer>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="card bg-light text-dark shadow">
+                            <div class="card-body">
+                                <p class="card-text">"Top-notch quality and great customer support. Highly recommend!"</p>
+                                <footer class="blockquote-footer">Sarah L., Repeat Customer</footer>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Newsletter Signup Section -->
+        <footer class="bg-secondary text-center py-4 mt-5">
+            <div class="container">
+                <div class="row">
+                    <div class="col-md-6">
+                        <p class="text-muted mb-0">&copy; 2023 Cat Store. All rights reserved.</p>
+                    </div>
+                    <div class="col-md-6">
+                        <form class="d-flex justify-content-end">
+                            <input type="email" class="form-control me-2" placeholder="Subscribe for updates" required style="max-width: 250px;">
+                            <button type="submit" class="btn btn-accent">Subscribe</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </footer>
+        {% endblock %}
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>

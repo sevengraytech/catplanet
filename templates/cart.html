@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <h1 class="text-center mb-4 fw-bold text-dark">Your Shopping Cart</h1>
+            {% if cart %}
+                <div class="card shadow-lg border-0">
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="table table-hover align-middle">
+                                <thead class="table-light">
+                                    <tr>
+                                        <th scope="col">Product</th>
+                                        <th scope="col" class="text-center">Quantity</th>
+                                        <th scope="col" class="text-end">Price</th>
+                                        <th scope="col" class="text-end">Subtotal</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% for item in cart %}
+                                    <tr>
+                                        <td>
+                                            <div class="d-flex align-items-center">
+                                                {# Ensure item.product exists in your Cart logic #}
+                                                <img src="{{ url_for('static', filename='images/' + item.product.image) }}" alt="{{ item.product.name }}" class="img-thumbnail me-3" style="width: 60px; height: 60px; object-fit: cover;">
+                                                <div>
+                                                    <h6 class="mb-0 fw-bold">{{ item.product.name }}</h6>
+                                                    <small class="text-muted">Unit Price: ₦{{ "{:,.2f}".format(item.product.price) }}</small>
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td class="text-center">
+                                            <span class="badge bg-secondary fs-6">{{ item.quantity }}</span>
+                                        </td>
+                                        <td class="text-end">₦{{ "{:,.2f}".format(item.product.price) }}</td>
+                                        <td class="text-end fw-bold">₦{{ "{:,.2f}".format(item.product.price * item.quantity) }}</td>
+                                    </tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+                        <hr>
+                        <div class="d-flex justify-content-between align-items-center">
+                            <h4 class="mb-0 text-dark">Total:</h4>
+                            <h4 class="mb-0 text-primary fw-bold">₦{{ "{:,.2f}".format(total) }}</h4>
+                        </div>
+                        <div class="text-center mt-4">
+                            <a href="{{ url_for('checkout') }}" class="btn btn-success btn-lg px-5 py-2 shadow">Proceed to Checkout</a>
+                            {# Synced link to 'breeds' instead of 'shop' if that is your route name #}
+                            <a href="{{ url_for('shop') }}" class="btn btn-outline-primary btn-lg ms-3">Continue Shopping</a>
+                        </div>
+                    </div>
+                </div>
+            {% else %}
+                <div class="card shadow-lg border-0 text-center">
+                    <div class="card-body py-5">
+                        <i class="bi bi-cart-x text-muted" style="font-size: 4rem;"></i>
+                        <h3 class="mt-3 text-muted">Your cart is empty</h3>
+                        <p class="text-muted">Looks like you haven't added anything to your cart yet.</p>
+                        <a href="{{ url_for('shop') }}" class="btn btn-primary btn-lg">Browse Breeds</a>
+                    </div>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}

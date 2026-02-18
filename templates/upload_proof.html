@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-6">
+            <h1 class="text-center mb-4">Upload Proof of Payment</h1>
+            <p class="text-center">For Order #{{ order.id }} - Please upload a PDF or image of your bank transfer receipt.</p>
+            <form method="POST" enctype="multipart/form-data">
+                {{ form.hidden_tag() }}
+                <div class="mb-3">
+                    {{ form.proof_file.label }}<br>
+                    {{ form.proof_file(class="form-control") }}
+                    {% if form.proof_file.errors %}
+                        <div class="text-danger">
+                            {% for error in form.proof_file.errors %}
+                                {{ error }}
+                            {% endfor %}
+                        </div>
+                    {% endif %}
+                </div>
+                {{ form.submit(class="btn btn-primary") }}
+            </form>
+            <a href="{{ url_for('home') }}" class="btn btn-secondary mt-3">Back to Home</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

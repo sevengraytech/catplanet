@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container mt-5">
+    <h2>Add New Breed</h2>
+    {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+        {% for category, message in messages %}
+            <div class="alert alert-{{ category }}">{{ message }}</div>
+        {% endfor %}
+    {% endif %}
+    {% endwith %}
+    <form method="post" enctype="multipart/form-data">
+        {{ form.hidden_tag() }}
+        <div class="mb-3">
+            {{ form.name.label }} {{ form.name(class="form-control") }}
+        </div>
+        <div class="mb-3">
+            {{ form.description.label }} {{ form.description(class="form-control") }}
+        </div>
+        <div class="mb-3">
+            {{ form.image.label }} {{ form.image(class="form-control") }}
+        </div>
+        {{ form.submit(class="btn btn-primary") }}
+    </form>
+    <a href="{{ url_for('admin') }}" class="btn btn-secondary mt-3">Back to Admin</a>
+</div>
+{% endblock %}

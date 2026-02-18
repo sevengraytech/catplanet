@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2>My Orders</h2>
+{% if orders %}
+<table class="table">
+    <thead>
+        <tr>
+            <th>Order ID</th>
+            <th>Date of Order</th>
+            <th>Status</th>
+            <th>Tracking Number</th>
+            <th>Delivered</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for order in orders %}
+        <tr>
+            <td>{{ order.id }}</td>
+            <td>{{ order.user }}</td>
+            <td>{{ order.order_date.strftime('%Y-%m-%d %H:%M') }}</td>
+            <td>{{ order.status }}</td>
+            <td>{{ order.items }}</td>
+            <td>{{ order.tracking_number or 'N/A' }}</td>
+            <td>{% if order.is_delivered %}Yes{% else %}No{% endif %}</td>
+            
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% else %}
+<p>No orders yet.</p>
+{% endif %}
+<a href="{{ url_for('home') }}" class="btn btn-secondary">Back to Home</a>
+{% endblock %}

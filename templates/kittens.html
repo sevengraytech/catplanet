@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Order a Kitten</h1>
+<div class="row">
+    {% for kitten in kittens %}
+    <div class="col-md-4 mb-4">
+        <div class="card">
+            <img src="{{ url_for('static', filename='images/' + kitten.image) }}" class="card-img-top" alt="{{ kitten.name }}" style="height: 200px; object-fit: cover;">
+            <div class="card-body">
+                <h5 class="card-title">{{ kitten.name }}</h5>
+                <p>Breed: {{ kitten.breed }}, Age: {{ kitten.age }}</p>
+                <!-- Clickable Rating Display -->
+                <div class="rating mb-2">
+                    <span class="rating-stars" data-kitten-id="{{ kitten.id }}">
+                        <i class="bi bi-star star" data-rating="1"></i>
+                        <i class="bi bi-star star" data-rating="2"></i>
+                        <i class="bi bi-star star" data-rating="3"></i>
+                        <i class="bi bi-star star" data-rating="4"></i>
+                        <i class="bi bi-star star" data-rating="5"></i>
+                    </span>
+                    <span class="rating-value ms-2 text-muted">(0.0)</span>
+                </div>
+                <form method="POST" action="{{ url_for('rate_kitten', kitten_id=kitten.id) }}" class="d-inline">
+                    <input type="hidden" name="rating" id="rating-{{ kitten.id }}" value="0">
+                    <button type="submit" class="btn btn-success">Submit Rating</button>
+                </form>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+
+<!-- JavaScript for Clickable Stars -->
+<script>
+    document.querySelectorAll('.rating-stars').forEach(function(starsContainer) {
+        const stars = starsContainer.querySelectorAll('.star');
+        const ratingValue = starsContainer.nextElementSibling;
+        const hiddenInput = document.getElementById('rating-' + starsContainer.dataset.kittenId);
+        let currentRating = 0;
+
+        stars.forEach(function(star, index) {
+            star.addEventListener('click', function() {
+                currentRating = index + 1;
+                hiddenInput.value = currentRating;
+                ratingValue.textContent = '(' + currentRating + '.0)';
+                // Update star colors
+                stars.forEach(function(s, i) {
+                    if (i < currentRating) {
+                        s.classList.add('bi-star-fill', 'text-warning');
+                        s.classList.remove('bi-star');
+                    } else {
+                        s.classList.add('bi-star');
+                        s.classList.remove('bi-star-fill', 'text-warning');
+                    }
+                });
+            });
+
+            // Hover effect
+            star.addEventListener('mouseover', function() {
+                stars.forEach(function(s, i) {
+                    if (i <= index) {
+                        s.classList.add('text-warning');
+                    } else {
+                        s.classList.remove('text-warning');
+                    }
+                });
+            });
+
+            star.addEventListener('mouseout', function() {
+                stars.forEach(function(s, i) {
+                    if (i < currentRating) {
+                        s.classList.add('text-warning');
+                    } else {
+                        s.classList.remove('text-warning');
+                    }
+                });
+            });
+        });
+    });
+</script>
+{% endblock %}

@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2>Update Order Tracking - Order #{{ order.id }}</h2>
+<form method="POST">
+    <div class="form-group">
+        <label for="status">Status</label>
+        <select name="status" id="status" class="form-control">
+            <option value="pending" {% if order.status == 'pending' %}selected{% endif %}>Pending Order</option>
+            <option value="on_transit" {% if order.status == 'on_transit' %}selected{% endif %}>On Transit</option>
+            <option value="delivered" {% if order.status == 'delivered' %}selected{% endif %}>Delivered</option>
+        </select>
+    </div>
+    <div class="form-group">
+        <label for="tracking_number">Tracking Number</label>
+        <input type="text" name="tracking_number" id="tracking_number" class="form-control" value="{{ order.tracking_number or '' }}">
+    </div>
+    <div class="form-check">
+        <input type="checkbox" name="is_delivered" id="is_delivered" class="form-check-input" {% if order.is_delivered %}checked{% endif %}>
+        <label for="is_delivered" class="form-check-label">Delivery Checkbox (Mark as Delivered)</label>
+    </div>
+    <button type="submit" class="btn btn-primary">Update</button>
+    <a href="{{ url_for('admin_orders') }}" class="btn btn-secondary">Cancel</a>
+</form>
+{% endblock %}

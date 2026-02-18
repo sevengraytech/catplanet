@@ -1,0 +1,170 @@
+<!-- contact.html -->
+{% extends "base.html" %}
+{% block content %}
+<!-- Hero Section for Contact -->
+<section class="hero bg-primary text-white py-5" style="background: linear-gradient(135deg, #003366 0%, #17a2b8 100%);">
+    <div class="container text-center">
+        <h1 class="display-4 fw-bold">Contact Us</h1>
+        <p class="lead">We're here to assist with your cat care needs, product inquiries, or adoption questions. Get in touch today!</p>
+    </div>
+</section>
+
+<!-- Contact Information Section -->
+<section class="py-5 bg-light">
+    <div class="container">
+        <div class="row g-4">
+            <div class="col-md-4 text-center">
+                <div class="p-4 bg-white shadow rounded">
+                    <i class="bi bi-telephone text-primary" style="font-size: 3rem;"></i>
+                    <h5 class="mt-3 text-dark fw-bold">Call Us</h5>
+                    <p class="text-muted"> 0809 129 5951</p>
+                    <small class="text-muted">Mon-Sat: 8 AM - 7 PM WAT</small>
+                </div>
+            </div>
+            <div class="col-md-4 text-center">
+                <div class="p-4 bg-white shadow rounded">
+                    <i class="bi bi-envelope text-primary" style="font-size: 3rem;"></i>
+                    <h5 class="mt-3 text-dark fw-bold">Email Us</h5>
+                    <p class="text-muted">support@catplanet.com</p>
+                    <small class="text-muted">We respond within 24 hours</small>
+                </div>
+            </div>
+            <div class="col-md-4 text-center">
+                <div class="p-4 bg-white shadow rounded">
+                    <i class="bi bi-geo-alt text-primary" style="font-size: 3rem;"></i>
+                    <h5 class="mt-3 text-dark fw-bold">Visit Us</h5>
+                    <p class="text-muted">123 C<br> Lagos Nigeria</p>
+                    <small class="text-muted">Open for Sale: Sat-Sun 10 AM - 4 PM</small>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Contact Form Section -->
+<section class="py-5 bg-white">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+                <div class="card shadow-lg border-0">
+                    <div class="card-body p-5">
+                        <h2 class="card-title text-center text-dark fw-bold mb-4">Send Us a Message</h2>
+                        <p class="text-center text-muted mb-4">Fill out the form below, and our team will get back to you promptly.</p>
+                        <form method="POST">
+                            {{ form.hidden_tag() }}
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    {{ form.name.label(class="form-label text-dark fw-bold") }}
+                                    {{ form.name(class="form-control", placeholder="Enter your full name") }}
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    {{ form.email.label(class="form-label text-dark fw-bold") }}
+                                    {{ form.email(class="form-control", placeholder="Enter your email address") }}
+                                </div>
+                            </div>
+                            <div class="mb-3">
+                                {{ form.message.label(class="form-label text-dark fw-bold") }}
+                                {{ form.message(class="form-control", rows=5, placeholder="Describe your inquiry or message here...") }}
+                            </div>
+                            {{ form.submit(class="btn btn-primary btn-lg w-100") }}
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Map and Additional Info Section -->
+<section class="py-5 bg-light">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-6">
+                <h2 class="fw-bold text-dark mb-4">Find Us</h2>
+                <div class="ratio ratio-16x9">
+                    <!-- Replace with actual Google Maps embed for your location -->
+                    <iframe src="https://www.google.com/maps/place/CATS+PLANET/@6.5063523,3.3471713,14.12z/data=!4m15!1m8!3m7!1s0x103b8b2ae68280c1:0xdc9e87a367c3d9cb!2sLagos,+Nigeria!3b1!8m2!3d6.6137395!4d3.3552568!16zL20vMGxuZnk!3m5!1s0x103b8d5eede40679:0x6cfce5ca8d2967e0!8m2!3d6.4993514!4d3.3443648!16s%2Fg%2F11yz8lwjlt?hl=en&entry=ttu&g_ep=EgoyMDI2MDIwNC4wIKXMDSoASAFQAw%3D%3D"></iframe>
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <h3 class="fw-bold text-dark mb-3">Why Choose CatPlanet?</h3>
+                <ul class="list-unstyled">
+                    <li class="mb-2"><i class="bi bi-check-circle text-success me-2"></i>Expert advice on cat breeds and care</li>
+                    <li class="mb-2"><i class="bi bi-check-circle text-success me-2"></i>High-quality products with fast shipping</li>
+                    <li class="mb-2"><i class="bi bi-check-circle text-success me-2"></i></li>
+                    <li class="mb-2"><i class="bi bi-check-circle text-success me-2"></i>24/7 customer support for urgent inquiries</li>
+                </ul>
+                <h4 class="fw-bold text-dark mt-4">Follow Us</h4>
+                <div class="d-flex">
+                    <a href="#" class="text-primary me-3"><i class="bi bi-facebook" style="font-size: 1.5rem;"></i></a>
+                    <a href="#" class="text-primary me-3"><i class="bi bi-twitter" style="font-size: 1.5rem;"></i></a>
+                    <a href="#" class="text-primary me-3"><i class="bi bi-instagram" style="font-size: 1.5rem;"></i></a>
+                    <a href="#" class="text-primary"><i class="bi bi-youtube" style="font-size: 1.5rem;"></i></a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- FAQ Section -->
+<section class="py-5 bg-white">
+    <div class="container">
+        <h2 class="text-center fw-bold text-dark mb-5">Frequently Asked Questions</h2>
+        <div class="accordion" id="faqAccordion">
+            <div class="accordion-item">
+                <h2 class="accordion-header" id="headingOne">
+                    <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne" aria-expanded="true" aria-controls="collapseOne">
+                        
+                    </button>
+                </h2>
+                <div id="collapseOne" class="accordion-collapse collapse show" aria-labelledby="headingOne" data-bs-parent="#faqAccordion">
+                    <div class="accordion-body">
+        
+                    </div>
+                </div>
+            </div>
+            <div class="accordion-item">
+                <h2 class="accordion-header" id="headingTwo">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseTwo" aria-expanded="false" aria-controls="collapseTwo">
+                        What payment methods do you accept?
+                    </button>
+                </h2>
+                <div id="collapseTwo" class="accordion-collapse collapse" aria-labelledby="headingTwo" data-bs-parent="#faqAccordion">
+                    <div class="accordion-body">
+                        We accept credit cards, PayPal, and bank transfers for online purchases, we prefer cash or Transfer.
+                    </div>
+                </div>
+            </div>
+            <div class="accordion-item">
+                <h2 class="accordion-header" id="headingThree">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseThree" aria-expanded="false" aria-controls="collapseThree">
+                        Do you offer international shipping?
+                    </button>
+                </h2>
+                <div id="collapseThree" class="accordion-collapse collapse" aria-labelledby="headingThree" data-bs-parent="#faqAccordion">
+                    <div class="accordion-body">
+                        Yes, we ship products worldwide. Shipping costs and times vary by location. Contact us for a quote.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Custom Footer for Contact Page -->
+<footer class="bg-dark text-white py-4 mt-5">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-6">
+                <p class="mb-0">&copy; 2026 CatPlanet. All rights reserved.</p>
+            </div>
+            <div class="col-md-6 text-end">
+                <form class="d-flex justify-content-end">
+                    <input type="email" class="form-control me-2" placeholder="Subscribe for updates" required style="max-width: 250px;">
+                    <button type="submit" class="btn btn-primary">Subscribe</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</footer>
+{% endblock %}

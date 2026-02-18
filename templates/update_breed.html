@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container mt-5">
+    <h2>Update Breed: {{ breed.name }}</h2>
+    <form method="post">
+        {{ form.hidden_tag() }}
+        <div class="mb-3">
+            {{ form.name.label }} {{ form.name(class="form-control") }}
+        </div>
+        <div class="mb-3">
+            {{ form.description.label }} {{ form.description(class="form-control") }}
+        </div>
+        <div class="mb-3">
+            {{ form.image.label }} {{ form.image(class="form-control") }}
+        </div>
+        {{ form.submit(class="btn btn-primary") }}
+    </form>
+    <a href="{{ url_for('admin') }}" class="btn btn-secondary mt-3">Back to Admin</a>
+</div>
+{% endblock %}

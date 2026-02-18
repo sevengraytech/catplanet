@@ -1,0 +1,116 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <h1 class="text-center mb-4 fw-bold text-dark">Payment for Order #{{ order.id }}</h1>
+            <div class="card shadow-lg border-0">
+                <div class="card-body">
+                    <h5 class="mb-3">Order Summary</h5>
+                    <table class="table table-hover align-middle">
+                        <thead class="table-light">
+                            <tr>
+                                <th scope="col">Product</th>
+                                <th scope="col" class="text-center">Quantity</th>
+                                <th scope="col" class="text-end">Subtotal</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for item in order.items %}
+                            <tr>
+                                <td>
+                                    <div class="d-flex align-items-center">
+                                        <img src="{{ url_for('static', filename='images/' + item.product.image) }}" alt="{{ item.product.name }}" class="img-thumbnail me-3" style="width: 60px; height: 60px; object-fit: cover;">
+                                        <div>
+                                            <h6 class="mb-0 fw-bold">{{ item.product.name }}</h6>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td class="text-center">
+                                    <span class="badge bg-secondary fs-6">{{ item.quantity }}</span>
+                                </td>
+                                <td class="text-end fw-bold">₦{{ "{:,.2f}".format(item.product.price * item.quantity) }}</td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                    <hr>
+                    <div class="d-flex justify-content-between align-items-center">
+                        <h4 class="mb-0 text-dark">Total:</h4>
+                        <h4 class="mb-0 text-primary fw-bold">₦{{ "{:,.2f}".format(total) }}</h4>
+                    </div>
+                    
+                    <form method="POST" enctype="multipart/form-data" class="mt-4">
+                        <h5 class="mb-3">Select Payment Method</h5>
+                        <div class="mb-3">
+                            <select name="method" id="method" class="form-select" required>
+                                <option value="">Choose...</option>
+                                <option value="bank_transfer">Bank Transfer</option>
+                                <option value="card">Card Payment</option>
+                            </select>
+                        </div>
+                        
+                        <div id="bank_fields" style="display: none;">
+                            <h6>Bank Transfer Details</h6>
+                            <div class="alert alert-info">
+                                <strong>Company Bank Details:</strong><br>
+                                Bank Name: XYZ Bank<br>
+                                Account Number: 1234567890<br>
+                                Account Name: CatPlanet Ltd<br>
+                                <em>Please transfer ₦{{ "{:,.2f}".format(total) }} to the above account, then upload proof of payment (PDF or image file) below.</em>
+                            </div>
+                            <div class="mb-3">
+                                <label for="bank_name" class="form-label">Your Bank Name</label>
+                                <input type="text" name="bank_name" id="bank_name" class="form-control" required>
+                            </div>
+                            <div class="mb-3">
+                                <label for="account_number" class="form-label">Your Account Number</label>
+                                <input type="text" name="account_number" id="account_number" class="form-control" required>
+                            </div>
+                            <div class="mb-3">
+                                <label for="account_holder" class="form-label">Your Account Holder Name</label>
+                                <input type="text" name="account_holder" id="account_holder" class="form-control" required>
+                            </div>
+                            <div class="mb-3">
+                                <label for="proof_file" class="form-label">Upload Proof of Payment (PDF or Image)</label>
+                                <input type="file" name="proof_file" id="proof_file" class="form-control" accept=".pdf,.jpg,.jpeg,.png" required>
+                                <small class="text-muted">Accepted formats: PDF, JPG, PNG. Max size: 5MB.</small>
+                            </div>
+                        </div>
+                        
+                        <div id="card_fields" style="display: none;">
+                            <h6>Card Payment Details</h6>
+                            <div class="mb-3">
+                                <label for="card_number" class="form-label">Card Number</label>
+                                <input type="text" name="card_number" id="card_number" class="form-control" required>
+                            </div>
+                            <div class="mb-3">
+                                <label for="card_expiry" class="form-label">Expiry Date (MM/YY)</label>
+                                <input type="text" name="card_expiry" id="card_expiry" class="form-control" required>
+                            </div>
+                            <div class="mb-3">
+                                <label for="card_cvv" class="form-label">CVV</label>
+                                <input type="text" name="card_cvv" id="card_cvv" class="form-control" required>
+                            </div>
+                        </div>
+                        
+                        <div class="text-center">
+                            <button type="submit" class="btn btn-success btn-lg px-5 py-2 shadow">Pay Now</button>
+                            <a href="{{ url_for('cart') }}" class="btn btn-outline-secondary btn-lg ms-3">Back to Cart</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+document.getElementById('method').addEventListener('change', function() {
+    const method = this.value;
+    document.getElementById('bank_fields').style.display = method === 'bank_transfer' ? 'block' : 'none';
+    document.getElementById('card_fields').style.display = method === 'card' ? 'block' : 'none';
+});
+</script>
+{% endblock %}
